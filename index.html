@@ -1,0 +1,3100 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="NEXUS — Premium Personal Life Manager" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>NEXUS — Personal Life Manager</title>
+
+    <link rel="stylesheet" href="styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+</head>
+<body>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PRELOADER — Animated boot sequence with status messages
+         ═══════════════════════════════════════════════════════════════ -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-grid"></div>
+        <div class="preloader-inner">
+            <div class="preloader-logo">
+                <div class="preloader-ring"></div>
+                <div class="preloader-ring ring-2"></div>
+                <div class="preloader-ring ring-3"></div>
+                <div class="preloader-ring ring-4"></div>
+                <span class="preloader-icon">N</span>
+            </div>
+            <h2 class="preloader-title">NEXUS</h2>
+            <p class="preloader-subtitle">Initializing your command center...</p>
+            <div class="preloader-bar">
+                <div class="preloader-bar-fill"></div>
+            </div>
+            <div class="preloader-status-list">
+                <span class="preloader-status-item">Loading encrypted modules</span>
+                <span class="preloader-status-item">Syncing local storage</span>
+                <span class="preloader-status-item">Preparing dashboard widgets</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LOCK SCREEN — Password-protected entry gate
+         ═══════════════════════════════════════════════════════════════ -->
+    <div id="lock-screen" class="lock-screen hidden">
+        <div class="lock-particles" id="lock-particles"></div>
+        <div class="lock-grid"></div>
+
+        <div class="lock-container">
+            <div class="lock-box glass">
+                <div class="lock-glow"></div>
+
+                <!-- Lock Header -->
+                <div class="lock-header">
+                    <div class="lock-icon-wrapper">
+                        <div class="lock-shield">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.5"
+                                 stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                                <circle cx="12" cy="16" r="1"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <h1 class="lock-title">NEXUS</h1>
+                    <p class="lock-subtitle" id="lock-subtitle">Enter your master password to unlock</p>
+                </div>
+
+                <!-- Lock Form -->
+                <div class="lock-form">
+                    <div class="lock-input-group">
+                        <div class="lock-input-wrapper">
+                            <svg class="lock-input-icon" width="18" height="18"
+                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input
+                                type="password"
+                                id="lock-password"
+                                class="lock-input"
+                                placeholder="Master Password"
+                                autocomplete="off"
+                                spellcheck="false"
+                                aria-label="Master password"
+                            />
+                            <button type="button" class="lock-eye-btn" id="lock-eye-btn"
+                                    aria-label="Toggle password visibility">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lock-input-group hidden" id="lock-confirm-group">
+                        <div class="lock-input-wrapper">
+                            <svg class="lock-input-icon" width="18" height="18"
+                                 viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                            <input
+                                type="password"
+                                id="lock-confirm"
+                                class="lock-input"
+                                placeholder="Confirm Password"
+                                autocomplete="off"
+                                spellcheck="false"
+                                aria-label="Confirm password"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="lock-error" id="lock-error" role="alert" aria-live="polite"></div>
+
+                    <button type="button" class="lock-btn" id="lock-submit-btn">
+                        <span class="lock-btn-text" id="lock-btn-text">Unlock</span>
+                        <span class="lock-btn-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                                <polyline points="12 5 19 12 12 19"></polyline>
+                            </svg>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Lock Footer -->
+                <div class="lock-footer">
+                    <div class="lock-security-badge">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        </svg>
+                        <span>AES-256 Encrypted</span>
+                    </div>
+
+                    <div class="lock-footer-meta">
+                        <span>Offline-first</span>
+                        <span class="dot"></span>
+                        <span>Private storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MAIN APPLICATION SHELL — Sidebar + Content Area
+         ═══════════════════════════════════════════════════════════════ -->
+    <div id="app-shell" class="app-shell hidden">
+
+        <!-- ═══════════════ SIDEBAR ═══════════════ -->
+        <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main Navigation">
+
+            <!-- Sidebar Brand -->
+            <div class="sidebar-brand">
+                <div class="brand-logo">
+                    <span class="brand-letter">N</span>
+                    <div class="brand-pulse"></div>
+                </div>
+
+                <div class="brand-info">
+                    <h2 class="brand-name">NEXUS</h2>
+                    <span class="brand-tag">Life Manager</span>
+                </div>
+
+                <button class="sidebar-toggle-btn" id="sidebar-toggle" title="Toggle Sidebar"
+                        aria-label="Toggle sidebar navigation">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sidebar Quick Search Trigger -->
+            <div class="sidebar-search" id="sidebar-search-trigger" role="button"
+                 tabindex="0" aria-label="Open quick search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <span class="sidebar-search-text">Quick Search</span>
+                <kbd class="sidebar-search-kbd">⌘K</kbd>
+            </div>
+
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar-nav">
+
+                <!-- Overview Section -->
+                <div class="nav-section">
+                    <span class="nav-section-title">OVERVIEW</span>
+                    <ul class="nav-list" id="nav-list">
+                        <li class="nav-item active" data-section="dashboard">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            <span class="nav-label">Dashboard</span>
+                            <span class="nav-badge" id="badge-dashboard"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Modules Section -->
+                <div class="nav-section">
+                    <span class="nav-section-title">MODULES</span>
+                    <ul class="nav-list">
+
+                        <!-- Notes Nav -->
+                        <li class="nav-item" data-section="notes">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                            <span class="nav-label">Notes</span>
+                            <span class="nav-badge" id="badge-notes"></span>
+                        </li>
+
+                        <!-- Watchlist Nav -->
+                        <li class="nav-item" data-section="watchlist">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+                                <line x1="7" y1="2" x2="7" y2="22"></line>
+                                <line x1="17" y1="2" x2="17" y2="22"></line>
+                                <line x1="2" y1="12" x2="22" y2="12"></line>
+                            </svg>
+                            <span class="nav-label">Watchlist</span>
+                            <span class="nav-badge" id="badge-watchlist"></span>
+                        </li>
+
+                        <!-- Music Nav -->
+                        <li class="nav-item" data-section="music">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 18V5l12-2v13"></path>
+                                <circle cx="6" cy="18" r="3"></circle>
+                                <circle cx="18" cy="16" r="3"></circle>
+                            </svg>
+                            <span class="nav-label">Music</span>
+                            <span class="nav-badge" id="badge-music"></span>
+                        </li>
+
+                        <!-- Birthdays Nav -->
+                        <li class="nav-item" data-section="birthdays">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span class="nav-label">Birthdays</span>
+                            <span class="nav-badge" id="badge-birthdays"></span>
+                        </li>
+
+                        <!-- Contacts Nav -->
+                        <li class="nav-item" data-section="contacts">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                            <span class="nav-label">Contacts</span>
+                            <span class="nav-badge" id="badge-contacts"></span>
+                        </li>
+
+                        <!-- Wishlist Nav -->
+                        <li class="nav-item" data-section="wishlist">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"></path>
+                            </svg>
+                            <span class="nav-label">Wishlist</span>
+                            <span class="nav-badge" id="badge-wishlist"></span>
+                        </li>
+
+                        <!-- Links Nav -->
+                        <li class="nav-item" data-section="links">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                            <span class="nav-label">Links</span>
+                            <span class="nav-badge" id="badge-links"></span>
+                        </li>
+
+                        <!-- Passwords Nav -->
+                        <li class="nav-item" data-section="passwords">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+                            </svg>
+                            <span class="nav-label">Passwords</span>
+                            <span class="nav-badge" id="badge-passwords"></span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- System Section -->
+                <div class="nav-section">
+                    <span class="nav-section-title">SYSTEM</span>
+                    <ul class="nav-list">
+                        <li class="nav-item" data-section="settings">
+                            <div class="nav-item-indicator"></div>
+                            <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                            </svg>
+                            <span class="nav-label">Settings</span>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="sidebar-user">
+                    <div class="user-avatar">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name">Commander</span>
+                        <span class="user-status">
+                            <span class="status-dot"></span>
+                            Online
+                        </span>
+                    </div>
+                </div>
+                <div class="sidebar-version">v2.5.0</div>
+            </div>
+        </aside>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             MAIN CONTENT AREA
+             ═══════════════════════════════════════════════════════════════ -->
+        <main class="main-content" id="main-content" role="main">
+
+            <!-- ═══════════════ TOP BAR ═══════════════ -->
+            <header class="topbar" id="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" title="Menu"
+                            aria-label="Open mobile menu">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                    </button>
+
+                    <div class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">
+                        <span class="breadcrumb-home">NEXUS</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                        <span class="breadcrumb-current" id="breadcrumb-current">Dashboard</span>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="topbar-search" id="topbar-search-btn" role="button"
+                         tabindex="0" aria-label="Open global search">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <span>Search everything...</span>
+                        <kbd>⌘K</kbd>
+                    </div>
+
+                    <div class="topbar-actions">
+                        <button class="topbar-btn" id="topbar-theme-btn" title="Toggle Theme"
+                                aria-label="Toggle dark/light theme">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                            </svg>
+                        </button>
+
+                        <button class="topbar-btn" id="quick-add-btn" title="Quick Add"
+                                aria-label="Open quick add panel">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+
+                        <button class="topbar-btn notification-btn" id="notification-btn"
+                                title="Notifications" aria-label="Open notifications">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            </svg>
+                            <span class="notification-dot" id="notification-dot"></span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- ═══════════════ CONTENT WRAPPER ═══════════════ -->
+            <div class="content-wrapper" id="content-wrapper">
+                <div class="content-container" id="content-container">
+
+                    <!-- ═══════════════ DASHBOARD (Fallback) ═══════════════ -->
+                    <section class="section-enter" id="fallback-dashboard">
+                        <div class="content-header">
+                            <h1>Welcome to <span class="header-accent">NEXUS</span></h1>
+                            <div class="content-header-actions">
+                                <button class="btn btn-secondary" id="dashboard-refresh-btn">
+                                    <span>Refresh</span>
+                                </button>
+                                <button class="btn btn-primary" id="dashboard-new-entry-btn">
+                                    <span>New Entry</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Stats Grid -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-icon">📝</div>
+                                    <div class="stat-trend up">+4%</div>
+                                </div>
+                                <div class="stat-value" id="stat-notes">0</div>
+                                <div class="stat-label">Total Notes</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-icon">🎬</div>
+                                    <div class="stat-trend up">+9%</div>
+                                </div>
+                                <div class="stat-value" id="stat-watchlist">0</div>
+                                <div class="stat-label">Watchlist Items</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-icon">👥</div>
+                                    <div class="stat-trend up">+2%</div>
+                                </div>
+                                <div class="stat-value" id="stat-contacts">0</div>
+                                <div class="stat-label">Saved Contacts</div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-card-header">
+                                    <div class="stat-icon">💚</div>
+                                    <div class="stat-trend up">+7%</div>
+                                </div>
+                                <div class="stat-value" id="stat-wishlist">0</div>
+                                <div class="stat-label">Wishlist Items</div>
+                            </div>
+                        </div>
+
+                        <!-- Dashboard Grid -->
+                        <div class="dashboard-grid">
+                            <div class="dashboard-section">
+                                <h2 class="section-title">Recent Activity</h2>
+                                <div class="recent-activity-list" id="recent-activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon">⚡</div>
+                                        <div class="activity-info">
+                                            <div class="activity-title">System ready</div>
+                                            <div class="activity-desc">Your modules are prepared and waiting.</div>
+                                        </div>
+                                        <div class="activity-time">Now</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-section">
+                                <h2 class="section-title">Quick Modules</h2>
+                                <div class="card-grid compact-grid">
+                                    <div class="card card-glow-green">
+                                        <div class="card-title">Contacts</div>
+                                        <div class="card-description">Store people, details, dates, and relationship notes.</div>
+                                    </div>
+                                    <div class="card card-glow-blue">
+                                        <div class="card-title">Wishlist</div>
+                                        <div class="card-description">Track wanted items, prices, priorities, and purchase goals.</div>
+                                    </div>
+                                    <div class="card card-glow-gold">
+                                        <div class="card-title">Watchlist</div>
+                                        <div class="card-description">Now supports watched date, ratings, and rewatch tracking.</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         GLOBAL SEARCH OVERLAY — Universal search across all modules
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="search-overlay hidden" id="search-overlay" role="dialog" aria-label="Global Search">
+        <div class="search-backdrop" id="search-backdrop"></div>
+
+        <div class="search-dialog">
+            <!-- Search Header -->
+            <div class="search-dialog-header">
+                <div class="search-input-wrapper">
+                    <svg class="search-input-icon" width="20" height="20" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+
+                    <input
+                        type="text"
+                        id="global-search-input"
+                        class="search-input"
+                        placeholder="Search notes, watchlist, music, birthdays, contacts, wishlist, links, passwords..."
+                        autocomplete="off"
+                        spellcheck="false"
+                        aria-label="Global search input"
+                    />
+
+                    <button class="search-close-btn" id="search-close-btn" aria-label="Close search">
+                        <kbd>ESC</kbd>
+                    </button>
+                </div>
+
+                <div class="search-filter-chips">
+                    <button class="chip active" data-search-filter="all">All</button>
+                    <button class="chip" data-search-filter="notes">Notes</button>
+                    <button class="chip" data-search-filter="watchlist">Watchlist</button>
+                    <button class="chip" data-search-filter="music">Music</button>
+                    <button class="chip" data-search-filter="contacts">Contacts</button>
+                    <button class="chip" data-search-filter="wishlist">Wishlist</button>
+                    <button class="chip" data-search-filter="links">Links</button>
+                    <button class="chip" data-search-filter="passwords">Passwords</button>
+                </div>
+            </div>
+
+            <!-- Search Results Body -->
+            <div class="search-dialog-body" id="search-results">
+                <div class="search-placeholder">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <p>Type to search across all modules</p>
+                    <div class="search-tips">
+                        <span class="search-tip"><kbd>↑↓</kbd> Navigate</span>
+                        <span class="search-tip"><kbd>↵</kbd> Open</span>
+                        <span class="search-tip"><kbd>ESC</kbd> Close</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Footer -->
+            <div class="search-dialog-footer">
+                <div class="search-footer-info">
+                    <span class="search-result-count" id="search-result-count"></span>
+                </div>
+                <div class="search-footer-actions">
+                    <span class="search-powered">Powered by NEXUS</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MODAL SYSTEM — Reusable dialog for forms, details, prompts
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="modal-overlay hidden" id="modal-overlay" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal" id="modal-dialog">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <div class="modal-icon" id="modal-icon"></div>
+                    <div class="modal-header-text">
+                        <h3 class="modal-title" id="modal-title"></h3>
+                        <p class="modal-subtitle" id="modal-subtitle"></p>
+                    </div>
+                </div>
+
+                <button class="modal-close-btn" id="modal-close-btn" title="Close"
+                        aria-label="Close modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer" id="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         QUICK ADD TEMPLATE — Rapid entry panel for all modules
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="quick-add-template">
+        <div class="quick-add-panel">
+            <div class="quick-add-grid">
+                <button class="quick-add-card" data-quick-type="note">
+                    <span class="quick-add-icon">📝</span>
+                    <span class="quick-add-title">New Note</span>
+                    <span class="quick-add-desc">Capture an idea instantly</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="watchlist">
+                    <span class="quick-add-icon">🎬</span>
+                    <span class="quick-add-title">Add Watchlist Item</span>
+                    <span class="quick-add-desc">Track what to watch next</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="music">
+                    <span class="quick-add-icon">🎵</span>
+                    <span class="quick-add-title">Add Music</span>
+                    <span class="quick-add-desc">Save albums, tracks, artists</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="birthday">
+                    <span class="quick-add-icon">🎂</span>
+                    <span class="quick-add-title">Add Birthday</span>
+                    <span class="quick-add-desc">Remember special days</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="contact">
+                    <span class="quick-add-icon">👤</span>
+                    <span class="quick-add-title">Add Contact</span>
+                    <span class="quick-add-desc">Save a person and details</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="wishlist">
+                    <span class="quick-add-icon">💚</span>
+                    <span class="quick-add-title">Add Wishlist Item</span>
+                    <span class="quick-add-desc">Track wants and future buys</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="link">
+                    <span class="quick-add-icon">🔗</span>
+                    <span class="quick-add-title">Save Link</span>
+                    <span class="quick-add-desc">Store bookmarks and resources</span>
+                </button>
+
+                <button class="quick-add-card" data-quick-type="password">
+                    <span class="quick-add-icon">🔐</span>
+                    <span class="quick-add-title">Store Password</span>
+                    <span class="quick-add-desc">Secure login credentials</span>
+                </button>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACTS SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="contacts-section-template">
+        <section class="section-enter contacts-module">
+            <div class="content-header">
+                <div>
+                    <h1>Contact <span class="header-accent">Manager</span></h1>
+                    <p class="page-subtitle">Manage personal, professional, emergency, and service contacts with categories, tags, notes, and reminders.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="import-contacts-btn">Import</button>
+                    <button class="btn btn-primary" id="add-contact-btn">Add Contact</button>
+                </div>
+            </div>
+
+            <!-- Contacts Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-trend up">Live</div>
+                    </div>
+                    <div class="stat-value" id="contacts-total-count">0</div>
+                    <div class="stat-label">Total Contacts</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-trend up">Priority</div>
+                    </div>
+                    <div class="stat-value" id="contacts-favorites-count">0</div>
+                    <div class="stat-label">Favorites</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">🎂</div>
+                        <div class="stat-trend up">Upcoming</div>
+                    </div>
+                    <div class="stat-value" id="contacts-birthday-count">0</div>
+                    <div class="stat-label">Birthdays This Month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">🏷️</div>
+                        <div class="stat-trend up">Sorted</div>
+                    </div>
+                    <div class="stat-value" id="contacts-category-count">0</div>
+                    <div class="stat-label">Categories Used</div>
+                </div>
+            </div>
+
+            <!-- Contacts Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="contacts-search"
+                       placeholder="Search contacts..." aria-label="Search contacts" />
+
+                <select class="filter-select" id="contacts-category-filter"
+                        data-custom-input="contacts-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="family">Family</option>
+                    <option value="friends">Friends</option>
+                    <option value="work">Work</option>
+                    <option value="clients">Clients</option>
+                    <option value="emergency">Emergency</option>
+                    <option value="services">Services</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for contacts filter -->
+                <div class="custom-filter-group hidden" id="contacts-custom-category-filter-group"
+                     data-module="contacts">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="contacts-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom contact category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="contacts" data-target-select="contacts-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="contacts-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="contacts-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="name-asc">Name A–Z</option>
+                    <option value="name-desc">Name Z–A</option>
+                    <option value="favorite">Favorites First</option>
+                    <option value="birthday">Upcoming Birthday</option>
+                    <option value="company">Company</option>
+                </select>
+
+                <select class="filter-select" id="contacts-view-filter">
+                    <option value="grid">View: Grid</option>
+                    <option value="list">View: List</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="contacts-filter-count">0</span>
+                    <span>contacts shown</span>
+                </div>
+            </div>
+
+            <!-- Contacts Chip Toolbar -->
+            <div class="module-toolbar">
+                <div class="chip-row">
+                    <button class="chip active">All</button>
+                    <button class="chip">Favorites</button>
+                    <button class="chip">With Birthday</button>
+                    <button class="chip">With Email</button>
+                    <button class="chip">With Phone</button>
+                    <button class="chip">Recently Added</button>
+                </div>
+            </div>
+
+            <!-- Contacts Grid -->
+            <div class="card-grid" id="contacts-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WISHLIST SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="wishlist-section-template">
+        <section class="section-enter wishlist-module">
+            <div class="content-header">
+                <div>
+                    <h1>Wishlist <span class="header-accent">Manager</span></h1>
+                    <p class="page-subtitle">Track dream items, prices, categories, purchase goals, deadlines, and saving progress in one place.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="wishlist-random-pick-btn">Pick One</button>
+                    <button class="btn btn-primary" id="add-wishlist-btn">Add Item</button>
+                </div>
+            </div>
+
+            <!-- Wishlist Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">💚</div>
+                        <div class="stat-trend up">Tracked</div>
+                    </div>
+                    <div class="stat-value" id="wishlist-total-count">0</div>
+                    <div class="stat-label">Total Items</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">🔥</div>
+                        <div class="stat-trend up">Urgent</div>
+                    </div>
+                    <div class="stat-value" id="wishlist-high-priority-count">0</div>
+                    <div class="stat-label">High Priority</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">💸</div>
+                        <div class="stat-trend up">Budget</div>
+                    </div>
+                    <div class="stat-value" id="wishlist-total-budget">0</div>
+                    <div class="stat-label">Potential Cost</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">🛒</div>
+                        <div class="stat-trend up">Bought</div>
+                    </div>
+                    <div class="stat-value" id="wishlist-purchased-count">0</div>
+                    <div class="stat-label">Purchased</div>
+                </div>
+            </div>
+
+            <!-- Wishlist Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="wishlist-search"
+                       placeholder="Search wishlist items..." aria-label="Search wishlist" />
+
+                <select class="filter-select" id="wishlist-category-filter"
+                        data-custom-input="wishlist-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="tech">Tech</option>
+                    <option value="fashion">Fashion</option>
+                    <option value="books">Books</option>
+                    <option value="gaming">Gaming</option>
+                    <option value="home">Home</option>
+                    <option value="travel">Travel</option>
+                    <option value="health">Health</option>
+                    <option value="subscription">Subscription</option>
+                    <option value="collectibles">Collectibles</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for wishlist filter -->
+                <div class="custom-filter-group hidden" id="wishlist-custom-category-filter-group"
+                     data-module="wishlist">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="wishlist-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom wishlist category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="wishlist" data-target-select="wishlist-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="wishlist-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="wishlist-priority-filter">
+                    <option value="all">All Priorities</option>
+                    <option value="dream">Dream</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+
+                <select class="filter-select" id="wishlist-status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="want">Want</option>
+                    <option value="saving">Saving</option>
+                    <option value="ordered">Ordered</option>
+                    <option value="purchased">Purchased</option>
+                    <option value="archived">Archived</option>
+                </select>
+
+                <select class="filter-select" id="wishlist-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="price-high">Price High–Low</option>
+                    <option value="price-low">Price Low–High</option>
+                    <option value="priority">Priority</option>
+                    <option value="deadline">Deadline</option>
+                    <option value="title">Title</option>
+                </select>
+
+                <select class="filter-select" id="wishlist-currency-display-filter">
+                    <option value="all">All Currencies</option>
+                    <option value="INR">INR (₹)</option>
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="JPY">JPY (¥)</option>
+                    <option value="CAD">CAD (C$)</option>
+                    <option value="AUD">AUD (A$)</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="wishlist-filter-count">0</span>
+                    <span>items shown</span>
+                </div>
+            </div>
+
+            <!-- Wishlist Chip Toolbar -->
+            <div class="module-toolbar">
+                <div class="chip-row">
+                    <button class="chip active">All</button>
+                    <button class="chip">Must Have</button>
+                    <button class="chip">Gift Ideas</button>
+                    <button class="chip">Saving Progress</button>
+                    <button class="chip">Purchased</button>
+                    <button class="chip">Under Budget</button>
+                </div>
+            </div>
+
+            <!-- Wishlist Grid -->
+            <div class="card-grid" id="wishlist-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WATCHLIST SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="watchlist-section-template">
+        <section class="section-enter watchlist-module">
+            <div class="content-header">
+                <div>
+                    <h1>Watchlist <span class="header-accent">Manager</span></h1>
+                    <p class="page-subtitle">Track movies and shows with watched date, release year, status, personal rating, rewatch count, review, and platform.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="watchlist-pick-random-btn">Random Pick</button>
+                    <button class="btn btn-primary" id="add-watch-item-btn">Add Title</button>
+                </div>
+            </div>
+
+            <!-- Watchlist Stats -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">🎬</div>
+                        <div class="stat-trend up">Tracked</div>
+                    </div>
+                    <div class="stat-value" id="watchlist-total-count">0</div>
+                    <div class="stat-label">Titles Saved</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-trend up">Done</div>
+                    </div>
+                    <div class="stat-value" id="watchlist-completed-count">0</div>
+                    <div class="stat-label">Completed</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-trend up">Recent</div>
+                    </div>
+                    <div class="stat-value" id="watchlist-recent-count">0</div>
+                    <div class="stat-label">Watched This Month</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-trend up">Taste</div>
+                    </div>
+                    <div class="stat-value" id="watchlist-average-rating">0.0</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+            </div>
+
+            <!-- Watchlist Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="watchlist-search"
+                       placeholder="Search titles..." aria-label="Search watchlist" />
+
+                <select class="filter-select" id="watchlist-type-filter"
+                        data-custom-input="watchlist-custom-type-filter">
+                    <option value="all">All Types</option>
+                    <option value="movie">Movies</option>
+                    <option value="series">Series</option>
+                    <option value="anime">Anime</option>
+                    <option value="documentary">Documentary</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom type input for watchlist filter -->
+                <div class="custom-filter-group hidden" id="watchlist-custom-type-filter-group"
+                     data-module="watchlist-type">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="watchlist-custom-type-filter"
+                           placeholder="Type custom type..."
+                           aria-label="Custom watchlist type" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="watchlist-type" data-target-select="watchlist-type-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="watchlist-custom-type-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="watchlist-status-filter">
+                    <option value="all">All Statuses</option>
+                    <option value="planned">Planned</option>
+                    <option value="watching">Watching</option>
+                    <option value="completed">Completed</option>
+                    <option value="on-hold">On Hold</option>
+                    <option value="dropped">Dropped</option>
+                </select>
+
+                <select class="filter-select" id="watchlist-category-filter"
+                        data-custom-input="watchlist-custom-genre-filter">
+                    <option value="all">All Genres</option>
+                    <option value="action">Action</option>
+                    <option value="drama">Drama</option>
+                    <option value="sci-fi">Sci-Fi</option>
+                    <option value="thriller">Thriller</option>
+                    <option value="comedy">Comedy</option>
+                    <option value="romance">Romance</option>
+                    <option value="fantasy">Fantasy</option>
+                    <option value="horror">Horror</option>
+                    <option value="crime">Crime</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom genre input for watchlist filter -->
+                <div class="custom-filter-group hidden" id="watchlist-custom-genre-filter-group"
+                     data-module="watchlist-genre">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="watchlist-custom-genre-filter"
+                           placeholder="Type custom genre..."
+                           aria-label="Custom watchlist genre" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="watchlist-genre" data-target-select="watchlist-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="watchlist-custom-genre-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="watchlist-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="watched-date">Watched Date</option>
+                    <option value="release-year">Release Year</option>
+                    <option value="rating">Personal Rating</option>
+                    <option value="rewatches">Rewatch Count</option>
+                    <option value="title">Title</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="watchlist-filter-count">0</span>
+                    <span>titles shown</span>
+                </div>
+            </div>
+
+            <!-- Watchlist Chip Toolbar -->
+            <div class="module-toolbar">
+                <div class="chip-row">
+                    <button class="chip active">All</button>
+                    <button class="chip">Watched Recently</button>
+                    <button class="chip">Top Rated</button>
+                    <button class="chip">Planned</button>
+                    <button class="chip">Rewatchable</button>
+                    <button class="chip">Favorites</button>
+                </div>
+            </div>
+
+            <!-- Watchlist Grid -->
+            <div class="card-grid" id="watchlist-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NOTES SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="notes-section-template">
+        <section class="section-enter notes-module">
+            <div class="content-header">
+                <div>
+                    <h1>Notes <span class="header-accent">Manager</span></h1>
+                    <p class="page-subtitle">Capture ideas, journals, project thoughts, references, and linked notes.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="notes-export-btn">Export</button>
+                    <button class="btn btn-primary" id="add-note-btn">Add Note</button>
+                </div>
+            </div>
+
+            <!-- Notes Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="notes-search"
+                       placeholder="Search notes..." aria-label="Search notes" />
+
+                <select class="filter-select" id="notes-category-filter"
+                        data-custom-input="notes-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="personal">Personal</option>
+                    <option value="work">Work</option>
+                    <option value="ideas">Ideas</option>
+                    <option value="journal">Journal</option>
+                    <option value="study">Study</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for notes filter -->
+                <div class="custom-filter-group hidden" id="notes-custom-category-filter-group"
+                     data-module="notes">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="notes-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom notes category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="notes" data-target-select="notes-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="notes-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="notes-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="title">Title</option>
+                    <option value="pinned">Pinned First</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="notes-filter-count">0</span>
+                    <span>notes shown</span>
+                </div>
+            </div>
+
+            <!-- Notes Grid -->
+            <div class="card-grid" id="notes-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MUSIC SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="music-section-template">
+        <section class="section-enter music-module">
+            <div class="content-header">
+                <div>
+                    <h1>Music <span class="header-accent">Library</span></h1>
+                    <p class="page-subtitle">Track albums, singles, artists, moods, ratings, links, and listening notes.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="music-random-pick-btn">Pick Random</button>
+                    <button class="btn btn-primary" id="add-music-btn">Add Music</button>
+                </div>
+            </div>
+
+            <!-- Music Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="music-search"
+                       placeholder="Search music..." aria-label="Search music" />
+
+                <select class="filter-select" id="music-type-filter"
+                        data-custom-input="music-custom-type-filter">
+                    <option value="all">All Types</option>
+                    <option value="album">Album</option>
+                    <option value="song">Song</option>
+                    <option value="artist">Artist</option>
+                    <option value="playlist">Playlist</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom type input for music filter -->
+                <div class="custom-filter-group hidden" id="music-custom-type-filter-group"
+                     data-module="music">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="music-custom-type-filter"
+                           placeholder="Type custom type..."
+                           aria-label="Custom music type" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="music" data-target-select="music-type-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="music-custom-type-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="music-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="rating">Rating</option>
+                    <option value="title">Title</option>
+                    <option value="artist">Artist</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="music-filter-count">0</span>
+                    <span>items shown</span>
+                </div>
+            </div>
+
+            <!-- Music Grid -->
+            <div class="card-grid" id="music-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         BIRTHDAYS SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="birthdays-section-template">
+        <section class="section-enter birthdays-module">
+            <div class="content-header">
+                <div>
+                    <h1>Birthday <span class="header-accent">Tracker</span></h1>
+                    <p class="page-subtitle">Never miss a special date with countdowns, gift notes, and reminders.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="birthdays-calendar-btn">Calendar View</button>
+                    <button class="btn btn-primary" id="add-birthday-btn">Add Birthday</button>
+                </div>
+            </div>
+
+            <!-- Birthdays Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="birthdays-search"
+                       placeholder="Search birthdays..." aria-label="Search birthdays" />
+
+                <select class="filter-select" id="birthdays-category-filter"
+                        data-custom-input="birthdays-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="family">Family</option>
+                    <option value="friend">Friend</option>
+                    <option value="work">Work</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for birthdays filter -->
+                <div class="custom-filter-group hidden" id="birthdays-custom-category-filter-group"
+                     data-module="birthdays">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="birthdays-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom birthday category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="birthdays" data-target-select="birthdays-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="birthdays-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="birthdays-sort-filter">
+                    <option value="upcoming">Sort: Upcoming</option>
+                    <option value="name">Name</option>
+                    <option value="month">Month</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="birthdays-filter-count">0</span>
+                    <span>birthdays shown</span>
+                </div>
+            </div>
+
+            <!-- Birthdays Grid -->
+            <div class="card-grid" id="birthdays-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LINKS SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="links-section-template">
+        <section class="section-enter links-module">
+            <div class="content-header">
+                <div>
+                    <h1>Link <span class="header-accent">Vault</span></h1>
+                    <p class="page-subtitle">Organize websites, references, tools, resources, and important bookmarks.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="links-check-btn">Check Links</button>
+                    <button class="btn btn-primary" id="add-link-btn">Add Link</button>
+                </div>
+            </div>
+
+            <!-- Links Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="links-search"
+                       placeholder="Search links..." aria-label="Search links" />
+
+                <select class="filter-select" id="links-category-filter"
+                        data-custom-input="links-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="work">Work</option>
+                    <option value="learning">Learning</option>
+                    <option value="tools">Tools</option>
+                    <option value="social">Social</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for links filter -->
+                <div class="custom-filter-group hidden" id="links-custom-category-filter-group"
+                     data-module="links">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="links-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom link category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="links" data-target-select="links-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="links-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="links-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="title">Title</option>
+                    <option value="domain">Domain</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="links-filter-count">0</span>
+                    <span>links shown</span>
+                </div>
+            </div>
+
+            <!-- Links Grid -->
+            <div class="card-grid" id="links-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PASSWORDS SECTION TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="passwords-section-template">
+        <section class="section-enter passwords-module">
+            <div class="content-header">
+                <div>
+                    <h1>Password <span class="header-accent">Vault</span></h1>
+                    <p class="page-subtitle">Store secure credentials, notes, URLs, usernames, and generated passwords.</p>
+                </div>
+                <div class="content-header-actions">
+                    <button class="btn btn-secondary" id="generate-password-btn">Generate</button>
+                    <button class="btn btn-primary" id="add-password-btn">Add Credential</button>
+                </div>
+            </div>
+
+            <!-- Passwords Filters -->
+            <div class="filters-bar">
+                <input type="text" class="filter-input" id="passwords-search"
+                       placeholder="Search credentials..." aria-label="Search passwords" />
+
+                <select class="filter-select" id="passwords-category-filter"
+                        data-custom-input="passwords-custom-category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="social">Social</option>
+                    <option value="work">Work</option>
+                    <option value="finance">Finance</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="other">Other</option>
+                    <option value="custom">+ Add Custom</option>
+                </select>
+
+                <!-- Custom category input for passwords filter -->
+                <div class="custom-filter-group hidden" id="passwords-custom-category-filter-group"
+                     data-module="passwords">
+                    <input type="text" class="filter-input custom-filter-input"
+                           id="passwords-custom-category-filter"
+                           placeholder="Type custom category..."
+                           aria-label="Custom password category" />
+                    <button class="btn btn-sm btn-primary custom-category-add-btn"
+                            data-module="passwords" data-target-select="passwords-category-filter">
+                        Add
+                    </button>
+                    <button class="btn btn-sm btn-ghost custom-category-cancel-btn"
+                            data-group="passwords-custom-category-filter-group">
+                        Cancel
+                    </button>
+                </div>
+
+                <select class="filter-select" id="passwords-sort-filter">
+                    <option value="recent">Sort: Recent</option>
+                    <option value="title">Title</option>
+                    <option value="strength">Strength</option>
+                </select>
+
+                <div class="filter-count">
+                    <span class="count-number" id="passwords-filter-count">0</span>
+                    <span>items shown</span>
+                </div>
+            </div>
+
+            <!-- Passwords Grid -->
+            <div class="card-grid" id="passwords-grid"></div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         SETTINGS SECTION TEMPLATE — Appearance, Security, Custom
+         Categories, Danger Zone
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="settings-section-template">
+        <section class="section-enter settings-module">
+            <div class="content-header">
+                <div>
+                    <h1>System <span class="header-accent">Settings</span></h1>
+                    <p class="page-subtitle">Customize your workspace, security, exports, appearance, custom categories, and data controls.</p>
+                </div>
+            </div>
+
+            <!-- Appearance Settings -->
+            <div class="settings-section">
+                <h3 class="settings-section-title">Appearance</h3>
+                <p class="settings-section-desc">Fine tune visual preferences and interface behavior.</p>
+
+                <div class="settings-row">
+                    <div>
+                        <div class="settings-row-label">Dark Theme</div>
+                        <div class="settings-row-desc">Toggle between dark and light appearance.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="settings-theme-toggle" checked />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-row">
+                    <div>
+                        <div class="settings-row-label">Enable Animations</div>
+                        <div class="settings-row-desc">Use enhanced transitions and motion effects.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="settings-animations-toggle" checked />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Security Settings -->
+            <div class="settings-section">
+                <h3 class="settings-section-title">Security</h3>
+                <p class="settings-section-desc">Protect your data and control local privacy features.</p>
+
+                <div class="settings-row">
+                    <div>
+                        <div class="settings-row-label">Auto Lock</div>
+                        <div class="settings-row-desc">Automatically lock NEXUS after inactivity.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="settings-autolock-toggle" />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="settings-row">
+                    <div>
+                        <div class="settings-row-label">Show Security Hints</div>
+                        <div class="settings-row-desc">Display additional indicators for secure fields.</div>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="settings-security-hints-toggle" checked />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Custom Categories Management -->
+            <div class="settings-section">
+                <h3 class="settings-section-title">Custom Categories</h3>
+                <p class="settings-section-desc">View and manage all user-created custom categories across every module.</p>
+
+                <!-- Notes custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="notes">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Notes Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Notes module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-notes">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-notes"
+                               placeholder="Add new notes category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="notes">Add</button>
+                    </div>
+                </div>
+
+                <!-- Watchlist custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="watchlist">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Watchlist Genres / Types</div>
+                            <div class="settings-row-desc">Custom genres and types added to the Watchlist module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-watchlist">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-watchlist"
+                               placeholder="Add new watchlist category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="watchlist">Add</button>
+                    </div>
+                </div>
+
+                <!-- Music custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="music">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Music Types</div>
+                            <div class="settings-row-desc">Custom types added to the Music module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-music">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-music"
+                               placeholder="Add new music type..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="music">Add</button>
+                    </div>
+                </div>
+
+                <!-- Birthdays custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="birthdays">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Birthday Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Birthdays module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-birthdays">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-birthdays"
+                               placeholder="Add new birthday category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="birthdays">Add</button>
+                    </div>
+                </div>
+
+                <!-- Contacts custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="contacts">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Contact Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Contacts module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-contacts">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-contacts"
+                               placeholder="Add new contact category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="contacts">Add</button>
+                    </div>
+                </div>
+
+                <!-- Wishlist custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="wishlist">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Wishlist Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Wishlist module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-wishlist">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-wishlist"
+                               placeholder="Add new wishlist category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="wishlist">Add</button>
+                    </div>
+                </div>
+
+                <!-- Links custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="links">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Link Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Links module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-links">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-links"
+                               placeholder="Add new link category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="links">Add</button>
+                    </div>
+                </div>
+
+                <!-- Passwords custom categories -->
+                <div class="settings-custom-cat-block" data-cat-module="passwords">
+                    <div class="settings-row">
+                        <div>
+                            <div class="settings-row-label">Password Categories</div>
+                            <div class="settings-row-desc">Custom categories added to the Passwords module.</div>
+                        </div>
+                    </div>
+                    <div class="custom-cat-tags-list" id="settings-custom-cats-passwords">
+                        <span class="custom-cat-empty">No custom categories yet.</span>
+                    </div>
+                    <div class="custom-cat-add-row">
+                        <input type="text" class="form-control form-control-sm"
+                               id="settings-add-cat-passwords"
+                               placeholder="Add new password category..." />
+                        <button class="btn btn-sm btn-primary" data-settings-add-cat="passwords">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Danger Zone -->
+            <div class="settings-section settings-danger">
+                <h3 class="settings-section-title">Danger Zone</h3>
+                <p class="settings-section-desc">Backup, reset, or permanently remove your local app data.</p>
+
+                <div class="settings-actions-grid">
+                    <button class="btn btn-secondary" id="export-all-data-btn">Export All Data</button>
+                    <button class="btn btn-ghost" id="import-all-data-btn">Import Data</button>
+                    <button class="btn btn-danger" id="reset-all-data-btn">Reset Application</button>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACT FORM TEMPLATE — Full contact creation / editing form
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="contact-form-template">
+        <form class="nexus-form" id="contact-form" novalidate>
+
+            <!-- Basic Information -->
+            <div class="form-section">
+                <h4 class="form-section-title">Basic Information</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-name">Full Name <span class="required-star">*</span></label>
+                        <input type="text" id="contact-name" class="form-control"
+                               placeholder="e.g. John Doe" required
+                               aria-required="true" />
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-nickname">Nickname</label>
+                        <input type="text" id="contact-nickname" class="form-control"
+                               placeholder="e.g. Johnny" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-category">Category</label>
+                        <select id="contact-category" class="form-control"
+                                data-custom-input="contact-custom-category">
+                            <option value="family">Family</option>
+                            <option value="friends">Friends</option>
+                            <option value="work">Work</option>
+                            <option value="clients">Clients</option>
+                            <option value="emergency">Emergency</option>
+                            <option value="services">Services</option>
+                            <option value="other">Other</option>
+                            <option value="custom">+ Add New Category</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-birthday">Birthday</label>
+                        <input type="date" id="contact-birthday" class="form-control" />
+                    </div>
+                </div>
+
+                <!-- Custom category input for contact form -->
+                <div class="form-group custom-category-group hidden" id="contact-custom-category-group">
+                    <label for="contact-custom-category">Custom Category Name</label>
+                    <input type="text" id="contact-custom-category" class="form-control"
+                           placeholder="Enter your custom category..."
+                           aria-label="Custom contact category name" />
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Contact Details -->
+            <div class="form-section">
+                <h4 class="form-section-title">Contact Details</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-phone">Phone</label>
+                        <input type="tel" id="contact-phone" class="form-control"
+                               placeholder="+1 234 567 890" />
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email</label>
+                        <input type="email" id="contact-email" class="form-control"
+                               placeholder="name@example.com" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-address">Address</label>
+                    <textarea id="contact-address" class="form-control"
+                              placeholder="Street, city, state, country"></textarea>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Professional Info -->
+            <div class="form-section">
+                <h4 class="form-section-title">Professional Info</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-company">Company</label>
+                        <input type="text" id="contact-company" class="form-control"
+                               placeholder="Company name" />
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-job-title">Job Title</label>
+                        <input type="text" id="contact-job-title" class="form-control"
+                               placeholder="Role or title" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Social & Extras -->
+            <div class="form-section">
+                <h4 class="form-section-title">Social &amp; Extras</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-whatsapp">WhatsApp</label>
+                        <input type="text" id="contact-whatsapp" class="form-control"
+                               placeholder="WhatsApp number or link" />
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-telegram">Telegram</label>
+                        <input type="text" id="contact-telegram" class="form-control"
+                               placeholder="@username" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="contact-instagram">Instagram</label>
+                        <input type="text" id="contact-instagram" class="form-control"
+                               placeholder="@handle" />
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-linkedin">LinkedIn</label>
+                        <input type="text" id="contact-linkedin" class="form-control"
+                               placeholder="Profile URL" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-tags">Tags</label>
+                    <input type="text" id="contact-tags" class="form-control"
+                           placeholder="friend, gym, design, investor..." />
+                </div>
+
+                <div class="form-group">
+                    <label for="contact-notes">Notes</label>
+                    <textarea id="contact-notes" class="form-control"
+                              placeholder="Memories, preferences, relationship notes, follow-up reminders..."></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Favorite</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="contact-favorite" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-label">Emergency Contact</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="contact-emergency" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WISHLIST FORM TEMPLATE — Enhanced with currency selector,
+         prominent notes & links fields
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="wishlist-form-template">
+        <form class="nexus-form" id="wishlist-form" novalidate>
+
+            <!-- Item Details -->
+            <div class="form-section">
+                <h4 class="form-section-title">Item Details</h4>
+
+                <div class="form-group">
+                    <label for="wishlist-title">Item Name <span class="required-star">*</span></label>
+                    <input type="text" id="wishlist-title" class="form-control"
+                           placeholder="e.g. Sony WH-1000XM5" required
+                           aria-required="true" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishlist-category">Category</label>
+                        <select id="wishlist-category" class="form-control"
+                                data-custom-input="wishlist-custom-category">
+                            <option value="tech">Tech</option>
+                            <option value="fashion">Fashion</option>
+                            <option value="books">Books</option>
+                            <option value="gaming">Gaming</option>
+                            <option value="home">Home</option>
+                            <option value="travel">Travel</option>
+                            <option value="health">Health</option>
+                            <option value="subscription">Subscription</option>
+                            <option value="collectibles">Collectibles</option>
+                            <option value="other">Other</option>
+                            <option value="custom">+ Add New Category</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishlist-priority">Priority</label>
+                        <select id="wishlist-priority" class="form-control">
+                            <option value="dream">Dream</option>
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom category input for wishlist form -->
+                <div class="form-group custom-category-group hidden" id="wishlist-custom-category-group">
+                    <label for="wishlist-custom-category">Custom Category Name</label>
+                    <input type="text" id="wishlist-custom-category" class="form-control"
+                           placeholder="Enter your custom category..."
+                           aria-label="Custom wishlist category name" />
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Pricing & Currency -->
+            <div class="form-section">
+                <h4 class="form-section-title">Pricing &amp; Budget</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishlist-currency">Currency</label>
+                        <select id="wishlist-currency" class="form-control">
+                            <option value="INR">INR — Indian Rupee (₹)</option>
+                            <option value="USD">USD — US Dollar ($)</option>
+                            <option value="EUR">EUR — Euro (€)</option>
+                            <option value="GBP">GBP — British Pound (£)</option>
+                            <option value="JPY">JPY — Japanese Yen (¥)</option>
+                            <option value="CAD">CAD — Canadian Dollar (C$)</option>
+                            <option value="AUD">AUD — Australian Dollar (A$)</option>
+                            <option value="CHF">CHF — Swiss Franc (CHF)</option>
+                            <option value="CNY">CNY — Chinese Yuan (¥)</option>
+                            <option value="KRW">KRW — South Korean Won (₩)</option>
+                            <option value="SGD">SGD — Singapore Dollar (S$)</option>
+                            <option value="AED">AED — UAE Dirham (د.إ)</option>
+                            <option value="BRL">BRL — Brazilian Real (R$)</option>
+                            <option value="MXN">MXN — Mexican Peso (MX$)</option>
+                            <option value="SEK">SEK — Swedish Krona (kr)</option>
+                            <option value="NOK">NOK — Norwegian Krone (kr)</option>
+                            <option value="RUB">RUB — Russian Ruble (₽)</option>
+                            <option value="ZAR">ZAR — South African Rand (R)</option>
+                            <option value="TRY">TRY — Turkish Lira (₺)</option>
+                            <option value="THB">THB — Thai Baht (฿)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishlist-price">Price</label>
+                        <input type="number" id="wishlist-price" class="form-control"
+                               placeholder="999" min="0" step="0.01" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishlist-budget">Saved Budget</label>
+                        <input type="number" id="wishlist-budget" class="form-control"
+                               placeholder="250" min="0" step="0.01" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishlist-discount-price">Discount / Sale Price</label>
+                        <input type="number" id="wishlist-discount-price" class="form-control"
+                               placeholder="Optional sale price" min="0" step="0.01" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Status & Source -->
+            <div class="form-section">
+                <h4 class="form-section-title">Status &amp; Source</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishlist-status">Status</label>
+                        <select id="wishlist-status" class="form-control">
+                            <option value="want">Want</option>
+                            <option value="saving">Saving</option>
+                            <option value="ordered">Ordered</option>
+                            <option value="purchased">Purchased</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishlist-deadline">Target Purchase Date</label>
+                        <input type="date" id="wishlist-deadline" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="wishlist-store">Store / Source</label>
+                        <input type="text" id="wishlist-store" class="form-control"
+                               placeholder="Amazon, Apple, Steam..." />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wishlist-link">Product URL</label>
+                        <input type="url" id="wishlist-link" class="form-control"
+                               placeholder="https://..." />
+                    </div>
+                </div>
+
+                <!-- Additional links -->
+                <div class="form-group">
+                    <label for="wishlist-link-alt">Alternative Link / Review URL</label>
+                    <input type="url" id="wishlist-link-alt" class="form-control"
+                           placeholder="https://review-site.com/..." />
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Notes & Extra Details -->
+            <div class="form-section">
+                <h4 class="form-section-title">Notes &amp; Extra Details</h4>
+
+                <div class="form-group">
+                    <label for="wishlist-tags">Tags</label>
+                    <input type="text" id="wishlist-tags" class="form-control"
+                           placeholder="audio, premium, office, setup..." />
+                </div>
+
+                <div class="form-group">
+                    <label for="wishlist-notes">Notes</label>
+                    <textarea id="wishlist-notes" class="form-control"
+                              placeholder="Why you want it, ideal variant, alternatives, deal alerts, comparisons, personal thoughts..."
+                              style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Must Have</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="wishlist-must-have" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="toggle-label">Gift Idea</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="wishlist-gift-idea" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WATCHLIST FORM TEMPLATE — Full watchlist item form
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="watchlist-form-template">
+        <form class="nexus-form" id="watchlist-form" novalidate>
+
+            <!-- Title Information -->
+            <div class="form-section">
+                <h4 class="form-section-title">Title Information</h4>
+
+                <div class="form-group">
+                    <label for="watch-title">Title <span class="required-star">*</span></label>
+                    <input type="text" id="watch-title" class="form-control"
+                           placeholder="e.g. Interstellar" required
+                           aria-required="true" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="watch-type">Type</label>
+                        <select id="watch-type" class="form-control"
+                                data-custom-input="watch-custom-type">
+                            <option value="movie">Movie</option>
+                            <option value="series">Series</option>
+                            <option value="anime">Anime</option>
+                            <option value="documentary">Documentary</option>
+                            <option value="other">Other</option>
+                            <option value="custom">+ Add New Type</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watch-genre">Genre / Category</label>
+                        <select id="watch-genre" class="form-control"
+                                data-custom-input="watch-custom-genre">
+                            <option value="action">Action</option>
+                            <option value="drama">Drama</option>
+                            <option value="sci-fi">Sci-Fi</option>
+                            <option value="thriller">Thriller</option>
+                            <option value="comedy">Comedy</option>
+                            <option value="romance">Romance</option>
+                            <option value="fantasy">Fantasy</option>
+                            <option value="horror">Horror</option>
+                            <option value="crime">Crime</option>
+                            <option value="other">Other</option>
+                            <option value="custom">+ Add New Genre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Custom type input for watchlist form -->
+                <div class="form-group custom-category-group hidden" id="watch-custom-type-group">
+                    <label for="watch-custom-type">Custom Type Name</label>
+                    <input type="text" id="watch-custom-type" class="form-control"
+                           placeholder="Enter your custom type..."
+                           aria-label="Custom watchlist type name" />
+                </div>
+
+                <!-- Custom genre input for watchlist form -->
+                <div class="form-group custom-category-group hidden" id="watch-custom-genre-group">
+                    <label for="watch-custom-genre">Custom Genre Name</label>
+                    <input type="text" id="watch-custom-genre" class="form-control"
+                           placeholder="Enter your custom genre..."
+                           aria-label="Custom watchlist genre name" />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="watch-release-year">Release Year</label>
+                        <input type="number" id="watch-release-year" class="form-control"
+                               placeholder="2014" min="1900" max="2099" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watch-runtime">Runtime (mins)</label>
+                        <input type="number" id="watch-runtime" class="form-control"
+                               placeholder="169" min="0" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Watching Progress -->
+            <div class="form-section">
+                <h4 class="form-section-title">Watching Progress</h4>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="watch-status">Status</label>
+                        <select id="watch-status" class="form-control">
+                            <option value="planned">Planned</option>
+                            <option value="watching">Watching</option>
+                            <option value="completed">Completed</option>
+                            <option value="on-hold">On Hold</option>
+                            <option value="dropped">Dropped</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watch-platform">Platform</label>
+                        <input type="text" id="watch-platform" class="form-control"
+                               placeholder="Netflix, Prime, Cinema..." />
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="watch-watched-date">Watched Date</label>
+                        <input type="date" id="watch-watched-date" class="form-control" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="watch-rewatch-count">Rewatch Count</label>
+                        <input type="number" id="watch-rewatch-count" class="form-control"
+                               placeholder="0" min="0" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Review & Rating -->
+            <div class="form-section">
+                <h4 class="form-section-title">Review &amp; Rating</h4>
+
+                <div class="form-group">
+                    <label for="watch-rating">Personal Rating</label>
+                    <input type="number" step="0.1" min="0" max="10"
+                           id="watch-rating" class="form-control"
+                           placeholder="8.5" />
+                </div>
+
+                <div class="form-group">
+                    <label for="watch-review">Review / Notes</label>
+                    <textarea id="watch-review" class="form-control"
+                              placeholder="Your review, favorite scenes, emotions, memorable quotes..."
+                              style="min-height: 120px;"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="watch-tags">Tags</label>
+                    <input type="text" id="watch-tags" class="form-control"
+                           placeholder="mind-bending, masterpiece, Nolan..." />
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Favorite</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="watch-favorite" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="toggle-label">Recommend to Others</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="watch-recommend" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NOTE FORM TEMPLATE — Note creation / editing
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="note-form-template">
+        <form class="nexus-form" id="note-form" novalidate>
+
+            <div class="form-group">
+                <label for="note-title">Title <span class="required-star">*</span></label>
+                <input type="text" id="note-title" class="form-control"
+                       placeholder="Enter note title" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="note-category">Category</label>
+                    <select id="note-category" class="form-control"
+                            data-custom-input="note-custom-category">
+                        <option value="personal">Personal</option>
+                        <option value="work">Work</option>
+                        <option value="ideas">Ideas</option>
+                        <option value="journal">Journal</option>
+                        <option value="study">Study</option>
+                        <option value="other">Other</option>
+                        <option value="custom">+ Add New Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="note-tags">Tags</label>
+                    <input type="text" id="note-tags" class="form-control"
+                           placeholder="ideas, coding, daily..." />
+                </div>
+            </div>
+
+            <!-- Custom category input for note form -->
+            <div class="form-group custom-category-group hidden" id="note-custom-category-group">
+                <label for="note-custom-category">Custom Category Name</label>
+                <input type="text" id="note-custom-category" class="form-control"
+                       placeholder="Enter your custom category..."
+                       aria-label="Custom note category name" />
+            </div>
+
+            <div class="form-group">
+                <label for="note-content">Content</label>
+                <textarea id="note-content" class="form-control"
+                          placeholder="Write your note..."
+                          style="min-height: 180px;"></textarea>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="toggle-label">Pin Note</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="note-pinned" />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label class="toggle-label">Favorite</label>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="note-favorite" />
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MUSIC FORM TEMPLATE — Enhanced with Link / URL field
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="music-form-template">
+        <form class="nexus-form" id="music-form" novalidate>
+
+            <div class="form-group">
+                <label for="music-title">Title <span class="required-star">*</span></label>
+                <input type="text" id="music-title" class="form-control"
+                       placeholder="Album / Song / Artist" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="music-artist">Artist</label>
+                    <input type="text" id="music-artist" class="form-control"
+                           placeholder="Artist name" />
+                </div>
+                <div class="form-group">
+                    <label for="music-type">Type</label>
+                    <select id="music-type" class="form-control"
+                            data-custom-input="music-custom-type">
+                        <option value="album">Album</option>
+                        <option value="song">Song</option>
+                        <option value="artist">Artist</option>
+                        <option value="playlist">Playlist</option>
+                        <option value="custom">+ Add New Type</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Custom type input for music form -->
+            <div class="form-group custom-category-group hidden" id="music-custom-type-group">
+                <label for="music-custom-type">Custom Type Name</label>
+                <input type="text" id="music-custom-type" class="form-control"
+                       placeholder="Enter your custom type..."
+                       aria-label="Custom music type name" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="music-genre">Genre</label>
+                    <input type="text" id="music-genre" class="form-control"
+                           placeholder="Pop, Rock, Lo-fi..." />
+                </div>
+                <div class="form-group">
+                    <label for="music-rating">Rating</label>
+                    <input type="number" step="0.1" min="0" max="10"
+                           id="music-rating" class="form-control"
+                           placeholder="8.0" />
+                </div>
+            </div>
+
+            <!-- Music Link / URL -->
+            <div class="form-group">
+                <label for="music-link">Link / URL</label>
+                <input type="url" id="music-link" class="form-control"
+                       placeholder="https://open.spotify.com/... or https://music.youtube.com/..." />
+            </div>
+
+            <!-- Additional music link -->
+            <div class="form-group">
+                <label for="music-link-alt">Alternative Link</label>
+                <input type="url" id="music-link-alt" class="form-control"
+                       placeholder="https://music.apple.com/... or https://soundcloud.com/..." />
+            </div>
+
+            <div class="form-group">
+                <label for="music-notes">Notes</label>
+                <textarea id="music-notes" class="form-control"
+                          placeholder="Mood, favorite tracks, memories, lyrics you love..."></textarea>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         BIRTHDAY FORM TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="birthday-form-template">
+        <form class="nexus-form" id="birthday-form" novalidate>
+
+            <div class="form-group">
+                <label for="birthday-name">Name <span class="required-star">*</span></label>
+                <input type="text" id="birthday-name" class="form-control"
+                       placeholder="Full name" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="birthday-date">Birthday <span class="required-star">*</span></label>
+                    <input type="date" id="birthday-date" class="form-control" required
+                           aria-required="true" />
+                </div>
+
+                <div class="form-group">
+                    <label for="birthday-category">Category</label>
+                    <select id="birthday-category" class="form-control"
+                            data-custom-input="birthday-custom-category">
+                        <option value="family">Family</option>
+                        <option value="friend">Friend</option>
+                        <option value="work">Work</option>
+                        <option value="other">Other</option>
+                        <option value="custom">+ Add New Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Custom category input for birthday form -->
+            <div class="form-group custom-category-group hidden" id="birthday-custom-category-group">
+                <label for="birthday-custom-category">Custom Category Name</label>
+                <input type="text" id="birthday-custom-category" class="form-control"
+                       placeholder="Enter your custom category..."
+                       aria-label="Custom birthday category name" />
+            </div>
+
+            <div class="form-group">
+                <label for="birthday-gift-ideas">Gift Ideas</label>
+                <textarea id="birthday-gift-ideas" class="form-control"
+                          placeholder="Gift notes, reminders, plans..."></textarea>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LINK FORM TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="link-form-template">
+        <form class="nexus-form" id="link-form" novalidate>
+
+            <div class="form-group">
+                <label for="link-title">Title <span class="required-star">*</span></label>
+                <input type="text" id="link-title" class="form-control"
+                       placeholder="Link title" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-group">
+                <label for="link-url">URL <span class="required-star">*</span></label>
+                <input type="url" id="link-url" class="form-control"
+                       placeholder="https://example.com" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="link-category">Category</label>
+                    <select id="link-category" class="form-control"
+                            data-custom-input="link-custom-category">
+                        <option value="work">Work</option>
+                        <option value="learning">Learning</option>
+                        <option value="tools">Tools</option>
+                        <option value="social">Social</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="other">Other</option>
+                        <option value="custom">+ Add New Category</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="link-tags">Tags</label>
+                    <input type="text" id="link-tags" class="form-control"
+                           placeholder="resource, ai, docs..." />
+                </div>
+            </div>
+
+            <!-- Custom category input for link form -->
+            <div class="form-group custom-category-group hidden" id="link-custom-category-group">
+                <label for="link-custom-category">Custom Category Name</label>
+                <input type="text" id="link-custom-category" class="form-control"
+                       placeholder="Enter your custom category..."
+                       aria-label="Custom link category name" />
+            </div>
+
+            <div class="form-group">
+                <label for="link-notes">Notes</label>
+                <textarea id="link-notes" class="form-control"
+                          placeholder="Short description or reason for saving..."></textarea>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PASSWORD FORM TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="password-form-template">
+        <form class="nexus-form" id="password-form" novalidate>
+
+            <div class="form-group">
+                <label for="password-title">Platform / Service <span class="required-star">*</span></label>
+                <input type="text" id="password-title" class="form-control"
+                       placeholder="e.g. Gmail, Netflix, GitHub" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="password-username">Username / Email</label>
+                    <input type="text" id="password-username" class="form-control"
+                           placeholder="username or email" />
+                </div>
+
+                <div class="form-group">
+                    <label for="password-category">Category</label>
+                    <select id="password-category" class="form-control"
+                            data-custom-input="password-custom-category">
+                        <option value="social">Social</option>
+                        <option value="work">Work</option>
+                        <option value="finance">Finance</option>
+                        <option value="shopping">Shopping</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="other">Other</option>
+                        <option value="custom">+ Add New Category</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Custom category input for password form -->
+            <div class="form-group custom-category-group hidden" id="password-custom-category-group">
+                <label for="password-custom-category">Custom Category Name</label>
+                <input type="text" id="password-custom-category" class="form-control"
+                       placeholder="Enter your custom category..."
+                       aria-label="Custom password category name" />
+            </div>
+
+            <div class="form-group">
+                <label for="password-value">Password <span class="required-star">*</span></label>
+                <input type="text" id="password-value" class="form-control"
+                       placeholder="Enter secure password" required
+                       aria-required="true" />
+            </div>
+
+            <div class="form-group">
+                <label for="password-url">Login URL</label>
+                <input type="url" id="password-url" class="form-control"
+                       placeholder="https://..." />
+            </div>
+
+            <div class="form-group">
+                <label for="password-notes">Notes</label>
+                <textarea id="password-notes" class="form-control"
+                          placeholder="Recovery info, 2FA notes, backup codes..."></textarea>
+            </div>
+        </form>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         PASSWORD GENERATOR DIALOG TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="password-generator-template">
+        <div class="password-generator-panel">
+            <div class="form-section">
+                <h4 class="form-section-title">Generated Password</h4>
+                <div class="form-group">
+                    <div class="generated-password-display" id="generated-password-display">
+                        <input type="text" id="generated-password-value" class="form-control"
+                               readonly aria-label="Generated password" />
+                        <button class="btn btn-sm btn-secondary" id="copy-generated-password-btn"
+                                title="Copy to clipboard">
+                            Copy
+                        </button>
+                        <button class="btn btn-sm btn-primary" id="regenerate-password-btn"
+                                title="Regenerate">
+                            Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="password-strength-bar" id="password-strength-bar">
+                    <div class="strength-fill" id="strength-fill"></div>
+                </div>
+                <div class="password-strength-label" id="password-strength-label">Strong</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-section">
+                <h4 class="form-section-title">Options</h4>
+
+                <div class="form-group">
+                    <label for="gen-password-length">Length</label>
+                    <input type="range" id="gen-password-length" class="form-control-range"
+                           min="8" max="64" value="20" />
+                    <span class="range-value" id="gen-password-length-value">20</span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Uppercase (A-Z)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-uppercase" checked />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-label">Lowercase (a-z)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-lowercase" checked />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Numbers (0-9)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-numbers" checked />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-label">Symbols (!@#$...)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-symbols" checked />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="toggle-label">Avoid Ambiguous (0Ol1I)</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-no-ambiguous" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label class="toggle-label">Exclude Similar</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="gen-no-similar" />
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTACT DETAIL VIEW TEMPLATE — Expanded contact card
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="contact-detail-template">
+        <div class="detail-view contact-detail-view">
+
+            <!-- Detail Header -->
+            <div class="detail-header">
+                <div class="detail-avatar" id="detail-contact-avatar">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.5">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <div class="detail-header-info">
+                    <h2 class="detail-name" id="detail-contact-name"></h2>
+                    <span class="detail-subtitle" id="detail-contact-subtitle"></span>
+                    <div class="detail-badges" id="detail-contact-badges"></div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Detail Body -->
+            <div class="detail-body">
+                <div class="detail-row" id="detail-contact-phone-row">
+                    <span class="detail-label">Phone</span>
+                    <span class="detail-value" id="detail-contact-phone"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-email-row">
+                    <span class="detail-label">Email</span>
+                    <span class="detail-value" id="detail-contact-email"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-address-row">
+                    <span class="detail-label">Address</span>
+                    <span class="detail-value" id="detail-contact-address"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-birthday-row">
+                    <span class="detail-label">Birthday</span>
+                    <span class="detail-value" id="detail-contact-birthday"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-company-row">
+                    <span class="detail-label">Company</span>
+                    <span class="detail-value" id="detail-contact-company"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-job-row">
+                    <span class="detail-label">Job Title</span>
+                    <span class="detail-value" id="detail-contact-job"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-category-row">
+                    <span class="detail-label">Category</span>
+                    <span class="detail-value" id="detail-contact-category"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-tags-row">
+                    <span class="detail-label">Tags</span>
+                    <span class="detail-value" id="detail-contact-tags"></span>
+                </div>
+                <div class="detail-row" id="detail-contact-notes-row">
+                    <span class="detail-label">Notes</span>
+                    <span class="detail-value" id="detail-contact-notes"></span>
+                </div>
+            </div>
+
+            <!-- Detail Social Links -->
+            <div class="detail-social" id="detail-contact-social">
+                <a class="detail-social-link hidden" id="detail-contact-whatsapp-link"
+                   target="_blank" rel="noopener noreferrer" title="WhatsApp">WhatsApp</a>
+                <a class="detail-social-link hidden" id="detail-contact-telegram-link"
+                   target="_blank" rel="noopener noreferrer" title="Telegram">Telegram</a>
+                <a class="detail-social-link hidden" id="detail-contact-instagram-link"
+                   target="_blank" rel="noopener noreferrer" title="Instagram">Instagram</a>
+                <a class="detail-social-link hidden" id="detail-contact-linkedin-link"
+                   target="_blank" rel="noopener noreferrer" title="LinkedIn">LinkedIn</a>
+            </div>
+
+            <!-- Detail Actions -->
+            <div class="detail-actions">
+                <button class="btn btn-primary" id="detail-contact-edit-btn">Edit Contact</button>
+                <button class="btn btn-danger" id="detail-contact-delete-btn">Delete</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WATCHLIST DETAIL VIEW TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="watchlist-detail-template">
+        <div class="detail-view watchlist-detail-view">
+
+            <!-- Detail Header -->
+            <div class="detail-header">
+                <div class="detail-poster" id="detail-watch-poster">
+                    <span class="detail-poster-icon">🎬</span>
+                </div>
+                <div class="detail-header-info">
+                    <h2 class="detail-name" id="detail-watch-title"></h2>
+                    <span class="detail-subtitle" id="detail-watch-subtitle"></span>
+                    <div class="detail-badges" id="detail-watch-badges"></div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Detail Body -->
+            <div class="detail-body">
+                <div class="detail-row" id="detail-watch-type-row">
+                    <span class="detail-label">Type</span>
+                    <span class="detail-value" id="detail-watch-type"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-genre-row">
+                    <span class="detail-label">Genre</span>
+                    <span class="detail-value" id="detail-watch-genre"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-year-row">
+                    <span class="detail-label">Release Year</span>
+                    <span class="detail-value" id="detail-watch-year"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-runtime-row">
+                    <span class="detail-label">Runtime</span>
+                    <span class="detail-value" id="detail-watch-runtime"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-status-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value" id="detail-watch-status"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-platform-row">
+                    <span class="detail-label">Platform</span>
+                    <span class="detail-value" id="detail-watch-platform"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-date-row">
+                    <span class="detail-label">Watched Date</span>
+                    <span class="detail-value" id="detail-watch-date"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-rewatch-row">
+                    <span class="detail-label">Rewatch Count</span>
+                    <span class="detail-value" id="detail-watch-rewatch"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-rating-row">
+                    <span class="detail-label">Rating</span>
+                    <span class="detail-value" id="detail-watch-rating"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-review-row">
+                    <span class="detail-label">Review</span>
+                    <span class="detail-value" id="detail-watch-review"></span>
+                </div>
+                <div class="detail-row" id="detail-watch-tags-row">
+                    <span class="detail-label">Tags</span>
+                    <span class="detail-value" id="detail-watch-tags"></span>
+                </div>
+            </div>
+
+            <!-- Detail Actions -->
+            <div class="detail-actions">
+                <button class="btn btn-primary" id="detail-watch-edit-btn">Edit Title</button>
+                <button class="btn btn-danger" id="detail-watch-delete-btn">Delete</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         WISHLIST DETAIL VIEW TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="wishlist-detail-template">
+        <div class="detail-view wishlist-detail-view">
+
+            <!-- Detail Header -->
+            <div class="detail-header">
+                <div class="detail-poster" id="detail-wishlist-icon">
+                    <span class="detail-poster-icon">💚</span>
+                </div>
+                <div class="detail-header-info">
+                    <h2 class="detail-name" id="detail-wishlist-title"></h2>
+                    <span class="detail-subtitle" id="detail-wishlist-subtitle"></span>
+                    <div class="detail-badges" id="detail-wishlist-badges"></div>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Detail Body -->
+            <div class="detail-body">
+                <div class="detail-row" id="detail-wishlist-category-row">
+                    <span class="detail-label">Category</span>
+                    <span class="detail-value" id="detail-wishlist-category"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-priority-row">
+                    <span class="detail-label">Priority</span>
+                    <span class="detail-value" id="detail-wishlist-priority"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-price-row">
+                    <span class="detail-label">Price</span>
+                    <span class="detail-value" id="detail-wishlist-price"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-currency-row">
+                    <span class="detail-label">Currency</span>
+                    <span class="detail-value" id="detail-wishlist-currency"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-budget-row">
+                    <span class="detail-label">Saved Budget</span>
+                    <span class="detail-value" id="detail-wishlist-budget"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-status-row">
+                    <span class="detail-label">Status</span>
+                    <span class="detail-value" id="detail-wishlist-status"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-store-row">
+                    <span class="detail-label">Store</span>
+                    <span class="detail-value" id="detail-wishlist-store"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-deadline-row">
+                    <span class="detail-label">Target Date</span>
+                    <span class="detail-value" id="detail-wishlist-deadline"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-link-row">
+                    <span class="detail-label">Product Link</span>
+                    <span class="detail-value" id="detail-wishlist-link"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-tags-row">
+                    <span class="detail-label">Tags</span>
+                    <span class="detail-value" id="detail-wishlist-tags"></span>
+                </div>
+                <div class="detail-row" id="detail-wishlist-notes-row">
+                    <span class="detail-label">Notes</span>
+                    <span class="detail-value" id="detail-wishlist-notes"></span>
+                </div>
+            </div>
+
+            <!-- Detail Actions -->
+            <div class="detail-actions">
+                <button class="btn btn-primary" id="detail-wishlist-edit-btn">Edit Item</button>
+                <button class="btn btn-danger" id="detail-wishlist-delete-btn">Delete</button>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         IMPORT / EXPORT DIALOG TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="import-export-template">
+        <div class="import-export-panel">
+
+            <div class="form-section">
+                <h4 class="form-section-title">Export Data</h4>
+                <p class="form-section-desc">Download all your NEXUS data as a JSON file for backup.</p>
+                <div class="form-group">
+                    <button class="btn btn-primary" id="do-export-btn">Download JSON Backup</button>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="form-section">
+                <h4 class="form-section-title">Import Data</h4>
+                <p class="form-section-desc">Restore from a previously exported NEXUS JSON file. This will merge with existing data.</p>
+                <div class="form-group">
+                    <label for="import-file-input" class="file-upload-label">
+                        <span class="file-upload-text">Choose JSON file...</span>
+                        <input type="file" id="import-file-input" accept=".json"
+                               class="file-upload-input" />
+                    </label>
+                </div>
+                <div class="form-group">
+                    <div class="import-preview hidden" id="import-preview">
+                        <p class="import-preview-text" id="import-preview-text"></p>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-secondary" id="do-import-btn" disabled>Import Data</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONFIRM DIALOG — Reusable confirmation prompt
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="confirm-overlay hidden" id="confirm-overlay" role="alertdialog" aria-modal="true">
+        <div class="confirm-backdrop"></div>
+        <div class="confirm-dialog">
+            <div class="confirm-icon" id="confirm-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                    <line x1="12" y1="9" x2="12" y2="13"></line>
+                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+            </div>
+            <h3 class="confirm-title" id="confirm-title">Are you sure?</h3>
+            <p class="confirm-message" id="confirm-message">This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button class="btn btn-ghost" id="confirm-cancel-btn">Cancel</button>
+                <button class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         TOAST NOTIFICATIONS — Stacked notification system
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         RANDOM PICKER OVERLAY — Animated selection display
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="picker-overlay hidden" id="picker-overlay">
+        <div class="picker-backdrop"></div>
+        <div class="picker-dialog" id="picker-dialog">
+            <div class="picker-sparkles">
+                <span class="sparkle s1">✦</span>
+                <span class="sparkle s2">✧</span>
+                <span class="sparkle s3">✦</span>
+                <span class="sparkle s4">✧</span>
+                <span class="sparkle s5">✦</span>
+                <span class="sparkle s6">✧</span>
+            </div>
+            <div class="picker-content" id="picker-content"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         NOTIFICATION PANEL — Slide-in notifications list
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="notification-panel hidden" id="notification-panel" role="region"
+         aria-label="Notifications">
+        <div class="notification-panel-header">
+            <h3>Notifications</h3>
+            <button class="btn btn-ghost btn-sm" id="clear-notifications-btn">Clear All</button>
+        </div>
+        <div class="notification-panel-body" id="notification-panel-body">
+            <div class="notification-empty" id="notification-empty">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <p>No notifications yet</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         CONTEXT MENU — Right-click context actions
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="context-menu hidden" id="context-menu" role="menu">
+        <ul class="context-menu-list" id="context-menu-list"></ul>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         TOOLTIP — Hover tooltip component
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="tooltip hidden" id="tooltip" role="tooltip">
+        <span class="tooltip-text" id="tooltip-text"></span>
+        <div class="tooltip-arrow"></div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         MOBILE OVERLAY — Backdrop for mobile sidebar
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="mobile-overlay hidden" id="mobile-overlay"></div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         SCROLL TO TOP — Floating action button
+         ═══════════════════════════════════════════════════════════════ -->
+    <button class="scroll-top-btn hidden" id="scroll-top-btn" title="Scroll to top"
+            aria-label="Scroll to top of page">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2">
+            <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+    </button>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LOADING SPINNER — Full-screen loading overlay
+         ═══════════════════════════════════════════════════════════════ -->
+    <div class="spinner-overlay hidden" id="spinner-overlay" role="status" aria-label="Loading">
+        <div class="spinner">
+            <div class="spinner-ring"></div>
+            <div class="spinner-ring ring-2"></div>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         KEYBOARD SHORTCUTS HELP TEMPLATE
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="keyboard-shortcuts-template">
+        <div class="shortcuts-panel">
+            <div class="shortcuts-grid">
+                <div class="shortcut-item">
+                    <kbd>⌘</kbd> + <kbd>K</kbd>
+                    <span>Open Search</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>⌘</kbd> + <kbd>N</kbd>
+                    <span>Quick Add</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>ESC</kbd>
+                    <span>Close Dialog</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>⌘</kbd> + <kbd>B</kbd>
+                    <span>Toggle Sidebar</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>⌘</kbd> + <kbd>D</kbd>
+                    <span>Toggle Theme</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>⌘</kbd> + <kbd>L</kbd>
+                    <span>Lock Screen</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>↑</kbd> <kbd>↓</kbd>
+                    <span>Navigate Results</span>
+                </div>
+                <div class="shortcut-item">
+                    <kbd>↵</kbd>
+                    <span>Select / Open</span>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         EMPTY STATE TEMPLATE — Used when modules have no data
+         ═══════════════════════════════════════════════════════════════ -->
+    <template id="empty-state-template">
+        <div class="empty-state">
+            <div class="empty-state-icon" id="empty-state-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1" opacity="0.2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="12" y1="8" x2="12" y2="16"></line>
+                    <line x1="8" y1="12" x2="16" y2="12"></line>
+                </svg>
+            </div>
+            <h3 class="empty-state-title" id="empty-state-title">Nothing here yet</h3>
+            <p class="empty-state-desc" id="empty-state-desc">Add your first item to get started.</p>
+            <button class="btn btn-primary" id="empty-state-action-btn">
+                <span id="empty-state-action-text">Add First Item</span>
+            </button>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
